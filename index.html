@@ -76,13 +76,21 @@ footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 12px #00d9ff44,0 0 30px #00d9ff18}50%{box-shadow:0 0 22px #00d9ff77,0 0 50px #00d9ff2e}}
 @keyframes shineSweep{0%{left:-100%}45%{left:100%}100%{left:100%}}
 
+
+.admin-open{border:1px solid #147dff;background:linear-gradient(90deg,#092b49,#101d3d);color:#dffaff;border-radius:9px;padding:10px 13px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.admin-open:hover{border-color:#00d9ff;box-shadow:0 0 18px #00d9ff44}
+.admin-modal{display:none;position:fixed;inset:0;z-index:10001;background:#020711eF;backdrop-filter:blur(9px);padding:18px;overflow:auto;align-items:center;justify-content:center}
+.admin-modal.show{display:flex}.admin-box{width:min(760px,100%);max-height:94vh;overflow:auto;border:1px solid #17628a;border-radius:17px;background:linear-gradient(145deg,#0b1d31,#050c18);padding:22px;box-shadow:0 18px 60px #001b32}
+.admin-box h2{margin:0 0 6px;font-size:22px}.admin-help{color:#91a9c0;font-size:11px;line-height:1.6;margin:0 0 16px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-field{display:flex;flex-direction:column;gap:6px}.admin-field.full{grid-column:1/-1}.admin-field label{font-size:10px;color:#69ddf5;font-weight:900;letter-spacing:1px}.admin-field input,.admin-field select,.admin-field textarea{width:100%;border:1px solid #244866;border-radius:8px;background:#061321;color:#eaf8ff;padding:11px;font:12px Inter,Segoe UI,Arial}.admin-field textarea{min-height:180px;resize:vertical;line-height:1.6}.admin-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.admin-btn{border:1px solid #245777;background:#0b2941;color:#dffaff;padding:10px 14px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}.admin-btn.primary{border:0;background:linear-gradient(90deg,#00bde8,#176fff);color:#00111d}.admin-status{font-size:11px;color:#8fffe0;min-height:16px;margin-top:12px}.admin-login{max-width:420px;margin:auto}.admin-login input{margin-bottom:10px}
+@media(max-width:600px){.admin-form{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-box{padding:16px}.status{display:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
  <div class="brand"><div class="brand-mark">Ω</div><div><div class="brand-name">OMEGA <span>VIP CHEATS</span></div><div class="tag">NEXT LEVEL GAMING EXPERIENCE</div></div></div>
- <div class="status">● PRODUCT SHOWCASE</div>
+ <div style="display:flex;align-items:center;gap:10px"><button class="admin-open" id="adminOpen" type="button">ADMIN PANEL</button><div class="status">● PRODUCT SHOWCASE</div></div>
 </header>
 <section class="hero">
  <div class="eyebrow">WELCOME TO THE OMEGA NETWORK</div>
@@ -90,7 +98,7 @@ footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:
  <p>Explore the OMEGA product collection. Select a game below to view its dedicated product artwork and details.</p>
 </section>
 <div class="toolbar">
- <div class="section-title">AVAILABLE PRODUCTS <small id="count">08 PRODUCTS</small></div>
+ <div class="section-title">AVAILABLE PRODUCTS <small id="count">10 PRODUCTS</small></div>
 </div>
 <main class="grid" id="grid"></main>
 <section class="selected-panel" id="selectedPanel" aria-live="polite">
@@ -111,16 +119,128 @@ footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:
  </div>
 </section>
 
+
+<section class="admin-modal" id="adminModal" aria-modal="true" role="dialog" aria-labelledby="adminTitle">
+ <div class="admin-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="kicker">OMEGA NETWORK / REMOTE CATALOG</div><h2 id="adminTitle">ADMIN CONTROL PANEL</h2></div><button class="close-detail" id="adminClose" type="button">CLOSE ✕</button></div>
+  <div id="adminLogin" class="admin-login">
+   <p class="admin-help">Mag-sign in gamit ang Firebase Admin account para makapag-edit ng presyo at features.</p>
+   <div class="admin-field"><label>ADMIN EMAIL</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div>
+   <div class="admin-field" style="margin-top:9px"><label>PASSWORD</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+   <div class="admin-actions"><button class="admin-btn primary" id="adminLoginBtn" type="button">SIGN IN</button></div>
+  </div>
+  <div id="adminEditor" style="display:none">
+   <p class="admin-help">Pumili ng product, palitan ang presyo, at ilagay ang bawat feature sa magkakahiwalay na linya. Ang SAVE ay mag-a-update sa Firestore para makita ng lahat nang hindi nagre-redeploy.</p>
+   <div class="admin-form">
+    <div class="admin-field"><label>PRODUCT</label><select id="editProduct"></select></div>
+    <div class="admin-field"><label>PRICE (hal. ₱500)</label><input id="editPrice" type="text" placeholder="₱500"></div>
+    <div class="admin-field full"><label>FEATURES — ONE PER LINE</label><textarea id="editFeatures" spellcheck="false" placeholder="Feature 1&#10;Feature 2"></textarea></div>
+   </div>
+   <div class="admin-actions"><button class="admin-btn" id="adminLogoutBtn" type="button">SIGN OUT</button><button class="admin-btn primary" id="adminSaveBtn" type="button">SAVE TO CLOUD</button></div>
+  </div>
+  <div class="admin-status" id="adminStatus" aria-live="polite"></div>
+ </div>
+</section>
+
 <footer><span>© 2026 OMEGA VIP CHEATS</span><span>PREMIUM PRODUCT COLLECTION · ALL RIGHTS RESERVED</span></footer>
 </div>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
-const products = [{"name": "Blood Strike", "desc": "Fast-paced tactical shooter", "image": "assets/product-01.png"}, {"name": "CSGO 2", "desc": "Competitive tactical FPS", "image": "assets/product-02.png"}, {"name": "CrossFire PH", "desc": "Philippine combat experience", "image": "assets/product-03.png"}, {"name": "Ninja Saga", "desc": "Anime-inspired ninja adventure", "image": "assets/product-04.png"}, {"name": "Special Force Rush", "desc": "Modern military FPS", "image": "assets/product-05.png"}, {"name": "Special Force Taiwan", "desc": "Taiwan edition tactical FPS", "image": "assets/product-06.png"}, {"name": "Ran Pinas", "desc": "Online MMORPG", "image": "assets/product-07.png"}, {"name": "Roblox", "desc": "Explore and play", "image": "assets/product-08.png"}];
+// 1) Paste your Firebase web-app config below.
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDXb6rc8Z_vUmZQstXcJgJqFSn7QRfeQlI",
+  authDomain: "productwebsite-656c1.firebaseapp.com",
+  projectId: "productwebsite-656c1",
+  storageBucket: "productwebsite-656c1.firebasestorage.app",
+  messagingSenderId: "478312876901",
+  appId: "1:478312876901:web:75d3f8ebaa4a0ebcaf2f8c",
+  measurementId: "G-8354F466HC"
+};
+// 2) Add your Firebase Authentication user's UID here. Never put a password here.
+const ADMIN_UIDS = ["TEEiPXwcLUSIMSIS20e46pFSWuO2"];
+const CATALOG_DOC = { collection: "omegaSite", document: "catalog" };
+let cloudDb = null, cloudAuth = null, cloudReady = false;
+function initCloud(){
+  try {
+    const configured = FIREBASE_CONFIG.apiKey !== "PASTE_API_KEY" && FIREBASE_CONFIG.projectId !== "YOUR_PROJECT_ID";
+    if(!configured || !window.firebase) { setAdminStatus('Firebase SDK/config unavailable. Check internet connection and Web App config.'); return false; }
+    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    cloudAuth=firebase.auth(); cloudDb=firebase.firestore(); cloudReady=true;
+    cloudAuth.onAuthStateChanged(user=>{
+      const allowed=!!user && ADMIN_UIDS.includes(user.uid);
+      document.getElementById('adminLogin').style.display=allowed?'none':'block';
+      document.getElementById('adminEditor').style.display=allowed?'block':'none';
+      if(user && !allowed){ cloudAuth.signOut(); setAdminStatus('Account is not on the admin allowlist.'); }
+      if(allowed){ populateAdminProducts(); setAdminStatus('Admin authenticated.'); }
+    });
+    return true;
+  } catch(err){ console.error(err); return false; }
+}
+function setAdminStatus(msg){ const el=document.getElementById('adminStatus'); if(el) el.textContent=msg; }
+function getProductFeatures(name){ const d=productDetails[name]; return d?.groups?.flatMap(g=>g.items||[]) || []; }
+function setProductFeatures(name,items){
+  if(!productDetails[name]) productDetails[name]={price:'PRICE TO BE ANNOUNCED',intro:name+' product details.',groups:[]};
+  productDetails[name].groups=[{title:'FEATURE LIST',icon:'◈',items}];
+}
+async function loadCloudCatalog(){
+  if(!cloudReady) return;
+  try{
+    const snap=await cloudDb.collection(CATALOG_DOC.collection).doc(CATALOG_DOC.document).get();
+    if(snap.exists){ const data=snap.data(); if(Array.isArray(data.products)){
+      const specialNames=['Special Force Legend','Special Force Alpha'];
+      const localSpecials=products.filter(p=>specialNames.includes(p.name));
+      const merged=data.products.filter(p=>!specialNames.includes(p.name));
+      localSpecials.forEach(p=>{ merged.push(p); });
+      products=merged;
+      enforceSpecialProductOrder();
+    } if(data.productDetails && typeof data.productDetails==='object') productDetails={...productDetails,...data.productDetails}; render(''); }
+  }catch(err){ console.error(err); setAdminStatus('Cloud read failed: '+err.message); }
+}
+function populateAdminProducts(){
+  const sel=document.getElementById('editProduct'); if(!sel) return;
+  const current=sel.value; sel.innerHTML='';
+  products.forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name;sel.appendChild(o)});
+  if(products.some(p=>p.name===current)) sel.value=current;
+  loadAdminFields();
+}
+function loadAdminFields(){
+  const name=document.getElementById('editProduct').value; const d=productDetails[name];
+  document.getElementById('editPrice').value=d?.price || '';
+  document.getElementById('editFeatures').value=getProductFeatures(name).join('\n');
+}
+async function saveCloudCatalog(){
+  const user=cloudAuth?.currentUser;
+  if(!user || !ADMIN_UIDS.includes(user.uid)){setAdminStatus('Admin sign-in required.');return;}
+  const name=document.getElementById('editProduct').value;
+  const price=document.getElementById('editPrice').value.trim();
+  const items=document.getElementById('editFeatures').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!name || !price){setAdminStatus('Please enter a product and price.');return;}
+  if(!productDetails[name]) productDetails[name]={intro:name+' product details.',groups:[]};
+  productDetails[name].price=price; setProductFeatures(name,items);
+  try{
+    await cloudDb.collection(CATALOG_DOC.collection).doc(CATALOG_DOC.document).set({products,productDetails,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid});
+    render(''); setAdminStatus('Saved to cloud. Visitors will see the updated catalog after refresh.');
+  }catch(err){console.error(err);setAdminStatus('Save failed: '+err.message);}
+}
+
+let products = [{"name": "Blood Strike", "desc": "Fast-paced tactical shooter", "image": "assets/product-01.png"}, {"name": "CSGO 2", "desc": "Competitive tactical FPS", "image": "assets/product-02.png"}, {"name": "CrossFire PH", "desc": "Philippine combat experience", "image": "assets/product-03.png"}, {"name": "Ninja Saga", "desc": "Anime-inspired ninja adventure", "image": "assets/product-04.png"}, {"name": "Special Force Rush", "desc": "Modern military FPS", "image": "assets/product-05.png"}, {"name": "Special Force Taiwan", "desc": "Taiwan edition tactical FPS", "image": "assets/product-06.png"}, {"name": "Ran Pinas", "desc": "Online MMORPG", "image": "assets/product-07.png"}, {"name": "Roblox", "desc": "Explore and play", "image": "assets/product-08.png"}, {"name": "Special Force Legend", "desc": "Special Force Legend premium product", "image": "assets/product-09.png"}, {"name": "Special Force Alpha", "desc": "Special Force Alpha premium product", "image": "assets/product-10.png"}];
+// Keep Legend at #9 and Alpha at #10, including after Firestore catalog loads.
+function enforceSpecialProductOrder(){
+  const legend=products.find(p=>p.name==='Special Force Legend');
+  const alpha=products.find(p=>p.name==='Special Force Alpha');
+  products=products.filter(p=>p.name!=='Special Force Legend' && p.name!=='Special Force Alpha');
+  if(legend) products.push(legend);
+  if(alpha) products.push(alpha);
+}
+enforceSpecialProductOrder();
 const grid=document.getElementById('grid');
 
 const panel=document.getElementById('selectedPanel');
 let selected=null;
 
-const productDetails = {
+let productDetails = {
  "Blood Strike": {
   price:"₱500",
   intro:"Blood Strike product details. Browse the Visuals, Aim, and Skins feature categories.",
@@ -187,6 +307,20 @@ const productDetails = {
   groups:[
    {title:"FEATURE LIST",icon:"◈",items:["Direct3D","ESP","Player","Weapon","Teleport","Copy Weapon","Crash Player","Crash Mode","Crash Target","Crash Key","Crash Now","Type IG","Aimbot","Boost","Misc","Player DC protection","AntiDisconnection V5","Auto Clicker","Options"]}
   ]
+ },
+ "Special Force Legend": {
+  price:"PRICE TO BE ANNOUNCED",
+  intro:"Special Force Legend product information and advertised feature list.",
+  groups:[
+   {title:"VISUALS",icon:"◈",items:["Cham Anycolor","Naked Wallhack","ESP Box","ESP Name","ESP Radar","ESP Line","Crosshair","No Flash"]},
+   {title:"SETTINGS",icon:"⚙",items:["No Recoil Setter","Damage Hack Setter","SP Booster","XP Booster","Win / Lose Setter","Super Jump","Imba Jump","Speed Hack"]},
+   {title:"AIM",icon:"◎",items:["Aimbot"]}
+  ]
+ },
+ "Special Force Alpha": {
+  price:"PRICE TO BE ANNOUNCED",
+  intro:"Special Force Alpha product information. Feature list will be announced soon.",
+  groups:[]
  }
 };
 function openProductDetails(index){
@@ -194,8 +328,11 @@ function openProductDetails(index){
  const detail=productDetails[p.name];
  const panel=document.getElementById('detailPanel');
  document.getElementById('detailTitle').textContent=p.name.toUpperCase();
- document.getElementById('detailImage').src=p.image;
- document.getElementById('detailImage').alt=p.name+' artwork';
+ const detailImage=document.getElementById('detailImage');
+ detailImage.src=p.image;
+ detailImage.alt=p.name+' artwork';
+ detailImage.onerror=()=>{detailImage.style.visibility='hidden';};
+ detailImage.onload=()=>{detailImage.style.visibility='visible';};
  document.getElementById('detailPrice').textContent=detail?detail.price:'PRICE TO BE ANNOUNCED';
  document.getElementById('detailIntro').textContent=detail?detail.intro:'Product details and feature list will be added soon.';
  const featureGrid=document.getElementById('featureGrid');
@@ -249,6 +386,16 @@ if(cb){cb.addEventListener('click',()=>{
  cb.textContent=p.name.toUpperCase()+' ✓';
 });}
 render();
+const adminModal=document.getElementById('adminModal');
+document.getElementById('adminOpen').addEventListener('click',()=>{adminModal.classList.add('show');if(!cloudReady){document.getElementById('adminLogin').style.display='none';document.getElementById('adminEditor').style.display='none';setAdminStatus('Firebase config is not set. Add your Firebase web config and admin UID in this file first.');}else if(cloudAuth.currentUser && ADMIN_UIDS.includes(cloudAuth.currentUser.uid)){populateAdminProducts();}});
+document.getElementById('adminClose').addEventListener('click',()=>adminModal.classList.remove('show'));
+document.getElementById('adminLoginBtn').addEventListener('click',async()=>{try{await cloudAuth.signInWithEmailAndPassword(document.getElementById('adminEmail').value.trim(),document.getElementById('adminPassword').value);setAdminStatus('Signing in...');}catch(e){setAdminStatus('Sign-in failed: '+e.message);}});
+document.getElementById('adminLogoutBtn').addEventListener('click',()=>cloudAuth.signOut());
+document.getElementById('adminSaveBtn').addEventListener('click',saveCloudCatalog);
+document.getElementById('editProduct').addEventListener('change',loadAdminFields);
+initCloud();
+loadCloudCatalog();
+document.getElementById('adminModal').addEventListener('click',e=>{if(e.target===adminModal)adminModal.classList.remove('show');});
 document.getElementById('detailPanel').addEventListener('click', function(e) {
   if (e.target === this) {
     this.classList.remove('show');
