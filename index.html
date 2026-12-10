@@ -76,22 +76,24 @@ footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:
 @keyframes pulseGlow{0%,100%{box-shadow:0 0 12px #00d9ff44,0 0 30px #00d9ff18}50%{box-shadow:0 0 22px #00d9ff77,0 0 50px #00d9ff2e}}
 @keyframes shineSweep{0%{left:-100%}45%{left:100%}100%{left:100%}}
 
-
-#adminOpen{display:none!important}
 .admin-open{display:none;border:1px solid #147dff;background:linear-gradient(90deg,#092b49,#101d3d);color:#dffaff;border-radius:9px;padding:10px 13px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.admin-open.unlocked{display:inline-block}
 .admin-open:hover{border-color:#00d9ff;box-shadow:0 0 18px #00d9ff44}
+
 .admin-modal{display:none;position:fixed;inset:0;z-index:10001;background:#020711eF;backdrop-filter:blur(9px);padding:18px;overflow:auto;align-items:center;justify-content:center}
 .admin-modal.show{display:flex}.admin-box{width:min(760px,100%);max-height:94vh;overflow:auto;border:1px solid #17628a;border-radius:17px;background:linear-gradient(145deg,#0b1d31,#050c18);padding:22px;box-shadow:0 18px 60px #001b32}
 .admin-box h2{margin:0 0 6px;font-size:22px}.admin-help{color:#91a9c0;font-size:11px;line-height:1.6;margin:0 0 16px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-field{display:flex;flex-direction:column;gap:6px}.admin-field.full{grid-column:1/-1}.admin-field label{font-size:10px;color:#69ddf5;font-weight:900;letter-spacing:1px}.admin-field input,.admin-field select,.admin-field textarea{width:100%;border:1px solid #244866;border-radius:8px;background:#061321;color:#eaf8ff;padding:11px;font:12px Inter,Segoe UI,Arial}.admin-field textarea{min-height:180px;resize:vertical;line-height:1.6}.admin-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.admin-btn{border:1px solid #245777;background:#0b2941;color:#dffaff;padding:10px 14px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}.admin-btn.primary{border:0;background:linear-gradient(90deg,#00bde8,#176fff);color:#00111d}.admin-status{font-size:11px;color:#8fffe0;min-height:16px;margin-top:12px}.admin-login{max-width:420px;margin:auto}.admin-login input{margin-bottom:10px}
 @media(max-width:600px){.admin-form{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-box{padding:16px}.status{display:none}}
-
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
  <div class="brand"><div class="brand-mark">Ω</div><div><div class="brand-name">OMEGA <span>VIP CHEATS</span></div><div class="tag">NEXT LEVEL GAMING EXPERIENCE</div></div></div>
- <div style="display:flex;align-items:center;gap:10px"><button class="admin-open" id="adminOpen" type="button" style="display:none!important">ADMIN PANEL</button><div class="status">● PRODUCT SHOWCASE</div></div>
+ <div style="display:flex;align-items:center;gap:10px">
+  <button class="admin-open" id="adminOpen" type="button">ADMIN PANEL</button>
+  <div class="status">● PRODUCT SHOWCASE</div>
+ </div>
 </header>
 <section class="hero">
  <div class="eyebrow">WELCOME TO THE OMEGA NETWORK</div>
@@ -119,7 +121,6 @@ footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:
   <div class="detail-actions"><div class="detail-note">Features are displayed as product information only. Availability and compatibility should be confirmed before purchase.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="close-detail" id="closeDetail" type="button">← BACK TO PRODUCTS</button><a href="https://www.facebook.com/profile.php?id=61596610340526" target="_blank" rel="noopener" class="purchase-btn">PURCHASE PRODUCT →</a></div></div>
  </div>
 </section>
-
 
 <section class="admin-modal" id="adminModal" aria-modal="true" role="dialog" aria-labelledby="adminTitle">
  <div class="admin-box">
@@ -149,6 +150,8 @@ footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
+const UNLOCK_STORAGE_KEY = "omega_admin_btn_unlocked";
+
 // 1) Paste your Firebase web-app config below.
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDXb6rc8Z_vUmZQstXcJgJqFSn7QRfeQlI",
@@ -163,6 +166,23 @@ const FIREBASE_CONFIG = {
 const ADMIN_UIDS = ["TEEiPXwcLUSIMSIS20e46pFSWuO2"];
 const CATALOG_DOC = { collection: "omegaSite", document: "catalog" };
 let cloudDb = null, cloudAuth = null, cloudReady = false;
+
+const adminOpenBtn = document.getElementById('adminOpen');
+const adminModal = document.getElementById('adminModal');
+
+function isAdminButtonUnlocked(){
+  return sessionStorage.getItem(UNLOCK_STORAGE_KEY) === "1";
+}
+
+function showAdminButton(){
+  sessionStorage.setItem(UNLOCK_STORAGE_KEY, "1");
+  adminOpenBtn.classList.add('unlocked');
+}
+
+function syncAdminButtonVisibility(){
+  adminOpenBtn.classList.toggle('unlocked', isAdminButtonUnlocked());
+}
+
 function initCloud(){
   try {
     const configured = FIREBASE_CONFIG.apiKey !== "PASTE_API_KEY" && FIREBASE_CONFIG.projectId !== "YOUR_PROJECT_ID";
@@ -171,8 +191,9 @@ function initCloud(){
     cloudAuth=firebase.auth(); cloudDb=firebase.firestore(); cloudReady=true;
     cloudAuth.onAuthStateChanged(user=>{
       const allowed=!!user && ADMIN_UIDS.includes(user.uid);
-      const adminButton=document.getElementById('adminOpen');
-      if(adminButton) adminButton.style.setProperty('display', allowed?'inline-block':'none', 'important');
+      if(allowed){
+        showAdminButton();
+      }
       document.getElementById('adminLogin').style.display=allowed?'none':'block';
       document.getElementById('adminEditor').style.display=allowed?'block':'none';
       if(user && !allowed){ cloudAuth.signOut(); setAdminStatus('Account is not on the admin allowlist.'); }
@@ -389,16 +410,27 @@ if(cb){cb.addEventListener('click',()=>{
  cb.textContent=p.name.toUpperCase()+' ✓';
 });}
 render();
-const adminModal=document.getElementById('adminModal');
-// Hidden admin entry: press Ctrl+Shift+O to open the admin sign-in dialog.
+
+syncAdminButtonVisibility();
+
 document.addEventListener('keydown', (e)=>{
-  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='o'){
+  if(e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey && e.key.toLowerCase()==='o'){
     e.preventDefault();
-    adminModal.classList.add('show');
-    if(!cloudReady) initializeFirebase();
+    showAdminButton();
+    if(!cloudReady) initCloud();
   }
 });
-document.getElementById('adminOpen').addEventListener('click',()=>{adminModal.classList.add('show');if(!cloudReady){document.getElementById('adminLogin').style.display='none';document.getElementById('adminEditor').style.display='none';setAdminStatus('Firebase config is not set. Add your Firebase web config and admin UID in this file first.');}else if(cloudAuth.currentUser && ADMIN_UIDS.includes(cloudAuth.currentUser.uid)){populateAdminProducts();}});
+
+adminOpenBtn.addEventListener('click',()=>{
+  adminModal.classList.add('show');
+  if(!cloudReady){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminEditor').style.display='none';
+    setAdminStatus('Firebase config is not set. Add your Firebase web config and admin UID in this file first.');
+  } else if(cloudAuth.currentUser && ADMIN_UIDS.includes(cloudAuth.currentUser.uid)){
+    populateAdminProducts();
+  }
+});
 document.getElementById('adminClose').addEventListener('click',()=>adminModal.classList.remove('show'));
 document.getElementById('adminLoginBtn').addEventListener('click',async()=>{try{await cloudAuth.signInWithEmailAndPassword(document.getElementById('adminEmail').value.trim(),document.getElementById('adminPassword').value);setAdminStatus('Signing in...');}catch(e){setAdminStatus('Sign-in failed: '+e.message);}});
 document.getElementById('adminLogoutBtn').addEventListener('click',()=>cloudAuth.signOut());
