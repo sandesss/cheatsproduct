@@ -77,6 +77,7 @@ footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:
 @keyframes shineSweep{0%{left:-100%}45%{left:100%}100%{left:100%}}
 
 
+#adminOpen{display:none!important}
 .admin-open{display:none;border:1px solid #147dff;background:linear-gradient(90deg,#092b49,#101d3d);color:#dffaff;border-radius:9px;padding:10px 13px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}
 .admin-open:hover{border-color:#00d9ff;box-shadow:0 0 18px #00d9ff44}
 .admin-modal{display:none;position:fixed;inset:0;z-index:10001;background:#020711eF;backdrop-filter:blur(9px);padding:18px;overflow:auto;align-items:center;justify-content:center}
@@ -90,7 +91,7 @@ footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:
 <div class="wrap">
 <header>
  <div class="brand"><div class="brand-mark">Ω</div><div><div class="brand-name">OMEGA <span>VIP CHEATS</span></div><div class="tag">NEXT LEVEL GAMING EXPERIENCE</div></div></div>
- <div style="display:flex;align-items:center;gap:10px"><button class="admin-open" id="adminOpen" type="button">ADMIN PANEL</button><div class="status">● PRODUCT SHOWCASE</div></div>
+ <div style="display:flex;align-items:center;gap:10px"><button class="admin-open" id="adminOpen" type="button" style="display:none!important">ADMIN PANEL</button><div class="status">● PRODUCT SHOWCASE</div></div>
 </header>
 <section class="hero">
  <div class="eyebrow">WELCOME TO THE OMEGA NETWORK</div>
@@ -171,7 +172,7 @@ function initCloud(){
     cloudAuth.onAuthStateChanged(user=>{
       const allowed=!!user && ADMIN_UIDS.includes(user.uid);
       const adminButton=document.getElementById('adminOpen');
-      if(adminButton) adminButton.style.display=allowed?'inline-block':'none';
+      if(adminButton) adminButton.style.setProperty('display', allowed?'inline-block':'none', 'important');
       document.getElementById('adminLogin').style.display=allowed?'none':'block';
       document.getElementById('adminEditor').style.display=allowed?'block':'none';
       if(user && !allowed){ cloudAuth.signOut(); setAdminStatus('Account is not on the admin allowlist.'); }
