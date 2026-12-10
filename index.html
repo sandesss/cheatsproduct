@@ -13,439 +13,239 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;ba
 .wrap{width:min(1400px,94%);margin:auto;position:relative}
 header{padding:26px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #17304b}
 .brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border:1px solid #16cfff;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:1000;font-style:italic;font-size:21px;box-shadow:0 0 22px #00cfff44,inset 0 0 18px #00cfff22;background:linear-gradient(145deg,#102a49,#050b17)}
-.brand-name{font-size:clamp(19px,3vw,27px);font-weight:950;letter-spacing:2px}.brand-name span{color:var(--cyan)}
-.tag{font-size:10px;letter-spacing:2.5px;color:#91b8d4;margin-top:4px}
+.brand-name{font-size:clamp(19px,3vw,27px);font-weight:950;letter-spacing:2px}.brand-name span{color:var(--cyan)}.tag{font-size:10px;letter-spacing:2.5px;color:#91b8d4;margin-top:4px}
 .status{font-size:11px;letter-spacing:1.5px;color:#8fffe0;border:1px solid #1a806f;padding:9px 13px;border-radius:99px;background:#06221f88}
 .hero{padding:52px 0 34px;text-align:center}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:800}
-h1{font-size:clamp(34px,6vw,66px);line-height:1.02;margin:13px 0 12px;font-weight:1000;letter-spacing:-2px;text-shadow:0 0 30px #00bfff3d}
-h1 span{color:var(--cyan)}.hero p{margin:0 auto;color:#9bb2c9;max-width:650px;font-size:14px;line-height:1.7}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 17px;flex-wrap:wrap}
-.section-title{font-size:14px;font-weight:900;letter-spacing:2px}.section-title small{color:#6e8ca8;font-weight:500;letter-spacing:1px;margin-left:8px}
-
+h1{font-size:clamp(34px,6vw,66px);line-height:1.02;margin:13px 0 12px;font-weight:1000;letter-spacing:-2px;text-shadow:0 0 30px #00bfff3d}h1 span{color:var(--cyan)}.hero p{margin:0 auto;color:#9bb2c9;max-width:650px;font-size:14px;line-height:1.7}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 17px;flex-wrap:wrap}.section-title{font-size:14px;font-weight:900;letter-spacing:2px}.section-title small{color:#6e8ca8;font-weight:500;letter-spacing:1px;margin-left:8px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;padding-bottom:38px}
 .card{position:relative;overflow:hidden;border:1px solid #183955;border-radius:17px;background:linear-gradient(160deg,#10243a,#07101e 75%);transition:.25s;cursor:pointer;min-width:0}
-.card:hover{transform:translateY(-5px);border-color:#00cfff;box-shadow:0 12px 35px #00aaff22}
-.card.selected{border-color:var(--cyan);box-shadow:0 0 0 1px #00d9ff66,0 12px 35px #00aaff26}
-.thumb{aspect-ratio:16/9;overflow:hidden;background:#030914;position:relative}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}.card:hover .thumb img{transform:scale(1.045)}
-.thumb:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#07101ef0)}
-.card-body{padding:14px 15px 15px;position:relative}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card h3{font-size:15px;margin:0;font-weight:900;letter-spacing:.3px}.index{font-size:10px;color:#6e8ca8;letter-spacing:1px}
-.desc{font-size:11px;color:#91a9c0;margin:7px 0 13px}
-.choose{width:100%;border:1px solid #17628a;background:linear-gradient(90deg,#07304b,#09213a);color:#dffaff;border-radius:9px;padding:10px;font-size:11px;font-weight:900;letter-spacing:1.4px;cursor:pointer;transition:.2s}
-.choose:hover,.card.selected .choose{background:linear-gradient(90deg,#007da8,#0754a5);border-color:#27e3ff}
-.selected-panel{display:none;margin:0 0 38px;padding:20px;border:1px solid #14628a;border-radius:16px;background:linear-gradient(120deg,#0a2940dd,#081426ee);box-shadow:0 0 35px #00bfff16}
-.selected-panel.show{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.selected-info{display:flex;align-items:center;gap:14px}.selected-info img{width:116px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;border:1px solid #28799d}
-.kicker{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:900}.selected-info h2{font-size:22px;margin:5px 0}.selected-info p{margin:0;color:#9cb2c8;font-size:12px}
-.action{border:0;border-radius:10px;padding:12px 20px;background:linear-gradient(90deg,#00bde8,#176fff);color:#00111d;font-weight:1000;letter-spacing:1px;cursor:pointer}
-footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:10px;letter-spacing:1.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.hero{padding:38px 0 24px}.card-body{padding:11px}.card h3{font-size:13px}.desc{font-size:10px}.status{display:none}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.thumb{aspect-ratio:16/8}.selected-info img{width:88px}}
-
-.detail-panel{display:none;position:fixed;inset:0;z-index:9999;background:rgba(3,6,13,0.92);backdrop-filter:blur(8px);overflow-y:auto;padding:20px}
-.detail-panel.show{display:flex;align-items:center;justify-content:center;animation:reveal .3s ease}
-.detail-panel .detail-inner{max-width:900px;width:100%;border:1px solid #1c5275;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#0b1d31,#050c18 72%);box-shadow:0 18px 55px #001b32aa,0 0 100px #00bfff22;max-height:90vh;overflow-y:auto}
+.card:hover{transform:translateY(-5px);border-color:#00cfff;box-shadow:0 12px 35px #00aaff22}.card.selected{border-color:var(--cyan);box-shadow:0 0 0 1px #00d9ff66,0 12px 35px #00aaff26}
+.thumb{aspect-ratio:16/9;overflow:hidden;background:#030914;position:relative}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}.card:hover .thumb img{transform:scale(1.045)}.thumb:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#07101ef0)}
+.card-body{padding:14px 15px 15px;position:relative}.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.card h3{font-size:15px;margin:0;font-weight:900;letter-spacing:.3px}.index{font-size:10px;color:#6e8ca8;letter-spacing:1px}
+.desc{font-size:11px;color:#91a9c0;margin:7px 0 13px}.choose{width:100%;border:1px solid #17628a;background:linear-gradient(90deg,#07304b,#09213a);color:#dffaff;border-radius:9px;padding:10px;font-size:11px;font-weight:900;letter-spacing:1.4px;cursor:pointer;transition:.2s}.choose:hover,.card.selected .choose{background:linear-gradient(90deg,#007da8,#0754a5);border-color:#27e3ff}
+.selected-panel{display:none;margin:0 0 38px;padding:20px;border:1px solid #14628a;border-radius:16px;background:linear-gradient(120deg,#0a2940dd,#081426ee);box-shadow:0 0 35px #00bfff16}.selected-panel.show{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.selected-info{display:flex;align-items:center;gap:14px}.selected-info img{width:116px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;border:1px solid #28799d}.kicker{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:900}.selected-info h2{font-size:22px;margin:5px 0}.selected-info p{margin:0;color:#9cb2c8;font-size:12px}
+.detail-panel{display:none;position:fixed;inset:0;z-index:9999;background:rgba(3,6,13,.94);backdrop-filter:blur(8px);overflow-y:auto;padding:20px}.detail-panel.show{display:flex;align-items:center;justify-content:center;animation:reveal .3s ease}
+.detail-inner{max-width:1000px;width:100%;border:1px solid #1c5275;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#0b1d31,#050c18 72%);box-shadow:0 18px 55px #001b32aa,0 0 100px #00bfff22;max-height:92vh;overflow-y:auto}
 @keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .detail-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 23px;border-bottom:1px solid #173b58;background:linear-gradient(90deg,#0d2944,#091525)}
-.detail-heading .kicker{font-size:10px;letter-spacing:2.5px}.detail-heading h2{font-size:clamp(22px,4vw,34px);margin:5px 0 0;font-weight:1000}
-.price{font-size:25px;font-weight:1000;color:#7ef4ff;text-shadow:0 0 20px #00d9ff55;white-space:nowrap}.price small{display:block;font-size:9px;letter-spacing:2px;color:#83a8c3;text-align:right}
-.detail-content{padding:22px}.detail-banner{display:flex;align-items:center;gap:17px;margin-bottom:20px;padding:13px;background:#071321;border:1px solid #183a56;border-radius:13px}
-.detail-banner img{width:170px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.detail-banner p{font-size:12px;color:#9bb4ca;line-height:1.6;margin:0}
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.feature-group{border:1px solid #1a3b57;background:linear-gradient(145deg,#0b1b2d,#07111e);border-radius:14px;padding:17px}
-.feature-group h3{font-size:13px;letter-spacing:2px;margin:0 0 13px;color:#66eaff;display:flex;align-items:center;gap:8px}
-.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.feature{display:flex;align-items:center;gap:8px;color:#c8d9e8;font-size:11px;line-height:1.35;min-width:0}
-.feature:before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:2px;background:#00d9ff;box-shadow:0 0 9px #00d9ff88}
-.detail-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:17px;border-top:1px solid #17334d}
-.detail-note{font-size:10px;color:#829db5;line-height:1.5}.close-detail{border:1px solid #28506c;background:#0b1b2c;color:#cdeeff;border-radius:9px;padding:10px 15px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}
+.detail-heading h2{font-size:clamp(22px,4vw,34px);margin:5px 0 0;font-weight:1000}.price{font-size:25px;font-weight:1000;color:#7ef4ff;text-shadow:0 0 20px #00d9ff55;white-space:nowrap}.price small{display:block;font-size:9px;letter-spacing:2px;color:#83a8c3;text-align:right}
+.detail-content{padding:22px}.detail-banner{display:flex;align-items:center;gap:17px;margin-bottom:20px;padding:13px;background:#071321;border:1px solid #183a56;border-radius:13px}.detail-banner img{width:170px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.detail-banner p{font-size:12px;color:#9bb4ca;line-height:1.6;margin:0}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feature-group{border:1px solid #1a3b57;background:linear-gradient(145deg,#0b1b2d,#07111e);border-radius:14px;padding:17px}.feature-group h3{font-size:13px;letter-spacing:2px;margin:0 0 13px;color:#66eaff;display:flex;align-items:center;gap:8px}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}.feature{display:flex;align-items:flex-start;gap:8px;color:#c8d9e8;font-size:11px;line-height:1.4;min-width:0}.feature:before{content:"";width:7px;height:7px;flex:0 0 7px;margin-top:4px;border-radius:2px;background:#00d9ff;box-shadow:0 0 9px #00d9ff88}
+.detail-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:17px;border-top:1px solid #17334d}.detail-note{font-size:10px;color:#829db5;line-height:1.5}
+.close-detail,.admin-btn{border:1px solid #28506c;background:#0b1b2c;color:#cdeeff;border-radius:9px;padding:10px 15px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer;transition:.25s}.close-detail:hover{background:#163a5c;border-color:#00cfff;box-shadow:0 0 18px #00cfff44;transform:translateX(-2px)}
+.purchase-btn{display:inline-block;border:0;border-radius:9px;padding:10px 20px;background:linear-gradient(90deg,#00bde8,#176fff);color:#00111d;font-weight:1000;letter-spacing:1px;cursor:pointer;text-decoration:none;font-size:10px;position:relative;overflow:hidden;animation:pulseGlow 2.2s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 12px #00d9ff44}50%{box-shadow:0 0 22px #00d9ff77}}
+.admin-open{display:none;border:1px solid #147dff;background:linear-gradient(90deg,#092b49,#101d3d);color:#dffaff;border-radius:9px;padding:10px 13px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}.admin-open.unlocked{display:inline-block}
+.admin-modal{display:none;position:fixed;inset:0;z-index:10001;background:#020711ef;backdrop-filter:blur(9px);padding:18px;overflow:auto;align-items:center;justify-content:center}.admin-modal.show{display:flex}
+.admin-box{width:min(760px,100%);max-height:94vh;overflow:auto;border:1px solid #17628a;border-radius:17px;background:linear-gradient(145deg,#0b1d31,#050c18);padding:22px;box-shadow:0 18px 60px #001b32}
+.admin-box h2{margin:0 0 6px;font-size:22px}.admin-help{color:#91a9c0;font-size:11px;line-height:1.6;margin:0 0 16px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-field{display:flex;flex-direction:column;gap:6px}.admin-field.full{grid-column:1/-1}.admin-field label{font-size:10px;color:#69ddf5;font-weight:900;letter-spacing:1px}.admin-field input,.admin-field select,.admin-field textarea{width:100%;border:1px solid #244866;border-radius:8px;background:#061321;color:#eaf8ff;padding:11px;font:12px Inter,Segoe UI,Arial}.admin-field textarea{min-height:180px;resize:vertical;line-height:1.6}.admin-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.admin-btn.primary{border:0;background:linear-gradient(90deg,#00bde8,#176fff);color:#00111d}.admin-status{font-size:11px;color:#8fffe0;min-height:16px;margin-top:12px}.admin-login{max-width:420px;margin:auto}
+footer{border-top:1px solid #17304b;padding:20px 0 30px;color:#69849e;font-size:10px;letter-spacing:1.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.hero{padding:38px 0 24px}.card-body{padding:11px}.card h3{font-size:13px}.desc{font-size:10px}.status{display:none}}
 @media(max-width:650px){.feature-grid{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr 1fr}.detail-head{padding:16px}.detail-content{padding:14px}.detail-banner img{width:105px}.detail-banner p{font-size:10px}}
-
-/* BACK TO PRODUCTS — hover glow + slide */
-.close-detail{transition:all .25s ease;overflow:hidden;position:relative}
-.close-detail:hover{background:#163a5c;border-color:#00cfff;color:#ffffff;box-shadow:0 0 18px #00cfff44,0 0 40px #00cfff18;transform:translateX(-3px)}
-.close-detail:active{transform:translateX(-3px) scale(.96)}
-
-/* PURCHASE PRODUCT — pulse + glow + shine sweep */
-.purchase-btn{display:inline-block;border:0;border-radius:9px;padding:10px 20px;background:linear-gradient(90deg,#00bde8,#176fff);color:#00111d;font-weight:1000;letter-spacing:1px;cursor:pointer;text-decoration:none;font-size:10px;position:relative;overflow:hidden;transition:all .3s ease;animation:pulseGlow 2.2s ease-in-out infinite}
-.purchase-btn:hover{transform:scale(1.06) translateY(-2px);box-shadow:0 0 25px #00d9ff88,0 0 55px #00d9ff33,0 8px 30px #0066ff44;background:linear-gradient(90deg,#33d0ff,#2b8bff);color:#ffffff}
-.purchase-btn:active{transform:scale(1.02) translateY(0)}
-.purchase-btn:before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:none;animation:shineSweep 3s ease-in-out infinite}
-.purchase-btn:hover:before{animation:shineSweep .6s ease}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 12px #00d9ff44,0 0 30px #00d9ff18}50%{box-shadow:0 0 22px #00d9ff77,0 0 50px #00d9ff2e}}
-@keyframes shineSweep{0%{left:-100%}45%{left:100%}100%{left:100%}}
-
-.admin-open{display:none;border:1px solid #147dff;background:linear-gradient(90deg,#092b49,#101d3d);color:#dffaff;border-radius:9px;padding:10px 13px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}
-.admin-open.unlocked{display:inline-block}
-.admin-open:hover{border-color:#00d9ff;box-shadow:0 0 18px #00d9ff44}
-
-.admin-modal{display:none;position:fixed;inset:0;z-index:10001;background:#020711eF;backdrop-filter:blur(9px);padding:18px;overflow:auto;align-items:center;justify-content:center}
-.admin-modal.show{display:flex}.admin-box{width:min(760px,100%);max-height:94vh;overflow:auto;border:1px solid #17628a;border-radius:17px;background:linear-gradient(145deg,#0b1d31,#050c18);padding:22px;box-shadow:0 18px 60px #001b32}
-.admin-box h2{margin:0 0 6px;font-size:22px}.admin-help{color:#91a9c0;font-size:11px;line-height:1.6;margin:0 0 16px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-field{display:flex;flex-direction:column;gap:6px}.admin-field.full{grid-column:1/-1}.admin-field label{font-size:10px;color:#69ddf5;font-weight:900;letter-spacing:1px}.admin-field input,.admin-field select,.admin-field textarea{width:100%;border:1px solid #244866;border-radius:8px;background:#061321;color:#eaf8ff;padding:11px;font:12px Inter,Segoe UI,Arial}.admin-field textarea{min-height:180px;resize:vertical;line-height:1.6}.admin-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}.admin-btn{border:1px solid #245777;background:#0b2941;color:#dffaff;padding:10px 14px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}.admin-btn.primary{border:0;background:linear-gradient(90deg,#00bde8,#176fff);color:#00111d}.admin-status{font-size:11px;color:#8fffe0;min-height:16px;margin-top:12px}.admin-login{max-width:420px;margin:auto}.admin-login input{margin-bottom:10px}
-@media(max-width:600px){.admin-form{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-box{padding:16px}.status{display:none}}
+@media(max-width:600px){.admin-form{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-box{padding:16px}}@media(max-width:420px){.grid{grid-template-columns:1fr}.thumb{aspect-ratio:16/8}.selected-info img{width:88px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
  <div class="brand"><div class="brand-mark">Ω</div><div><div class="brand-name">OMEGA <span>VIP CHEATS</span></div><div class="tag">NEXT LEVEL GAMING EXPERIENCE</div></div></div>
- <div style="display:flex;align-items:center;gap:10px">
-  <button class="admin-open" id="adminOpen" type="button">ADMIN PANEL</button>
-  <div class="status">● PRODUCT SHOWCASE</div>
- </div>
+ <div style="display:flex;align-items:center;gap:10px"><button class="admin-open" id="adminOpen" type="button">ADMIN PANEL</button><div class="status">● PRODUCT SHOWCASE</div></div>
 </header>
-<section class="hero">
- <div class="eyebrow">WELCOME TO THE OMEGA NETWORK</div>
- <h1>CHOOSE YOUR <span>GAME</span></h1>
- <p>Explore the OMEGA product collection. Select a game below to view its dedicated product artwork and details.</p>
-</section>
-<div class="toolbar">
- <div class="section-title">AVAILABLE PRODUCTS <small id="count">10 PRODUCTS</small></div>
-</div>
+<section class="hero"><div class="eyebrow">WELCOME TO THE OMEGA NETWORK</div><h1>CHOOSE YOUR <span>GAME</span></h1><p>Explore the OMEGA product collection. Select a game below to view its dedicated product artwork and details.</p></section>
+<div class="toolbar"><div class="section-title">AVAILABLE PRODUCTS <small id="count">10 PRODUCTS</small></div></div>
 <main class="grid" id="grid"></main>
 <section class="selected-panel" id="selectedPanel" aria-live="polite">
  <div class="selected-info"><img id="selectedImage" alt=""><div><div class="kicker">SELECTED PRODUCT</div><h2 id="selectedName"></h2><p id="selectedDesc"></p></div></div>
  <a href="https://www.facebook.com/profile.php?id=61596610340526" target="_blank" rel="noopener" class="purchase-btn">PURCHASE PRODUCT →</a>
 </section>
-
-<section class="detail-panel" id="detailPanel">
- <div class="detail-inner">
- <div class="detail-head">
-  <div class="detail-heading"><div class="kicker">OMEGA VIP CHEATS / PRODUCT DETAILS</div><h2 id="detailTitle">BLOOD STRIKE</h2></div>
-  <div class="price"><span id="detailPrice">₱500</span><small>PRODUCT PRICE</small></div>
- </div>
- <div class="detail-content">
-  <div class="detail-banner"><img id="detailImage" alt="Selected product artwork"><p id="detailIntro">Blood Strike product feature list. Review the available categories below.</p></div>
-  <div class="feature-grid" id="featureGrid"></div>
-  <div class="detail-actions"><div class="detail-note">Features are displayed as product information only. Availability and compatibility should be confirmed before purchase.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="close-detail" id="closeDetail" type="button">← BACK TO PRODUCTS</button><a href="https://www.facebook.com/profile.php?id=61596610340526" target="_blank" rel="noopener" class="purchase-btn">PURCHASE PRODUCT →</a></div></div>
- </div>
-</section>
-
-<section class="admin-modal" id="adminModal" aria-modal="true" role="dialog" aria-labelledby="adminTitle">
- <div class="admin-box">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="kicker">OMEGA NETWORK / REMOTE CATALOG</div><h2 id="adminTitle">ADMIN CONTROL PANEL</h2></div><button class="close-detail" id="adminClose" type="button">CLOSE ✕</button></div>
-  <div id="adminLogin" class="admin-login">
-   <p class="admin-help">Mag-sign in gamit ang Firebase Admin account para makapag-edit ng presyo at features.</p>
-   <div class="admin-field"><label>ADMIN EMAIL</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div>
-   <div class="admin-field" style="margin-top:9px"><label>PASSWORD</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
-   <div class="admin-actions"><button class="admin-btn primary" id="adminLoginBtn" type="button">SIGN IN</button></div>
-  </div>
-  <div id="adminEditor" style="display:none">
-   <p class="admin-help">Pumili ng product, palitan ang presyo, at ilagay ang bawat feature sa magkakahiwalay na linya. Ang SAVE ay mag-a-update sa Firestore para makita ng lahat nang hindi nagre-redeploy.</p>
-   <div class="admin-form">
-    <div class="admin-field"><label>PRODUCT</label><select id="editProduct"></select></div>
-    <div class="admin-field"><label>PRICE (hal. ₱500)</label><input id="editPrice" type="text" placeholder="₱500"></div>
-    <div class="admin-field full"><label>FEATURES — ONE PER LINE</label><textarea id="editFeatures" spellcheck="false" placeholder="Feature 1&#10;Feature 2"></textarea></div>
-   </div>
-   <div class="admin-actions"><button class="admin-btn" id="adminLogoutBtn" type="button">SIGN OUT</button><button class="admin-btn primary" id="adminSaveBtn" type="button">SAVE TO CLOUD</button></div>
-  </div>
-  <div class="admin-status" id="adminStatus" aria-live="polite"></div>
- </div>
-</section>
-
+<section class="detail-panel" id="detailPanel"><div class="detail-inner">
+ <div class="detail-head"><div class="detail-heading"><div class="kicker">OMEGA VIP CHEATS / PRODUCT DETAILS</div><h2 id="detailTitle">PRODUCT</h2></div><div class="price"><span id="detailPrice">₱500</span><small>PRODUCT PRICE</small></div></div>
+ <div class="detail-content"><div class="detail-banner"><img id="detailImage" alt="Selected product artwork"><p id="detailIntro"></p></div><div class="feature-grid" id="featureGrid"></div>
+ <div class="detail-actions"><div class="detail-note">Product information only. Availability and compatibility should be confirmed before purchase.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="close-detail" id="closeDetail" type="button">← BACK TO PRODUCTS</button><a href="https://www.facebook.com/profile.php?id=61596610340526" target="_blank" rel="noopener" class="purchase-btn">PURCHASE PRODUCT →</a></div></div></div>
+</div></section>
+<section class="admin-modal" id="adminModal" aria-modal="true" role="dialog" aria-labelledby="adminTitle"><div class="admin-box">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div class="kicker">OMEGA NETWORK / REMOTE CATALOG</div><h2 id="adminTitle">ADMIN CONTROL PANEL</h2></div><button class="close-detail" id="adminClose" type="button">CLOSE ✕</button></div>
+ <div id="adminLogin" class="admin-login"><p class="admin-help">Mag-sign in gamit ang Firebase Admin account para makapag-edit ng presyo at features.</p><div class="admin-field"><label>ADMIN EMAIL</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="admin-field" style="margin-top:9px"><label>PASSWORD</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></div><div class="admin-actions"><button class="admin-btn primary" id="adminLoginBtn" type="button">SIGN IN</button></div></div>
+ <div id="adminEditor" style="display:none"><p class="admin-help">Pumili ng product, palitan ang presyo, at ilagay ang bawat feature sa magkakahiwalay na linya. Ang SAVE ay mag-a-update sa Firestore.</p><div class="admin-form"><div class="admin-field"><label>PRODUCT</label><select id="editProduct"></select></div><div class="admin-field"><label>PRICE</label><input id="editPrice" type="text" placeholder="₱500"></div><div class="admin-field full"><label>FEATURES — ONE PER LINE</label><textarea id="editFeatures" spellcheck="false"></textarea></div></div><div class="admin-actions"><button class="admin-btn" id="adminLogoutBtn" type="button">SIGN OUT</button><button class="admin-btn primary" id="adminSaveBtn" type="button">SAVE TO CLOUD</button></div></div>
+ <div class="admin-status" id="adminStatus" aria-live="polite"></div>
+</div></section>
 <footer><span>© 2026 OMEGA VIP CHEATS</span><span>PREMIUM PRODUCT COLLECTION · ALL RIGHTS RESERVED</span></footer>
 </div>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
-const UNLOCK_STORAGE_KEY = "omega_admin_btn_unlocked";
-
-// 1) Paste your Firebase web-app config below.
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDXb6rc8Z_vUmZQstXcJgJqFSn7QRfeQlI",
-  authDomain: "productwebsite-656c1.firebaseapp.com",
-  projectId: "productwebsite-656c1",
-  storageBucket: "productwebsite-656c1.firebasestorage.app",
-  messagingSenderId: "478312876901",
-  appId: "1:478312876901:web:75d3f8ebaa4a0ebcaf2f8c",
-  measurementId: "G-8354F466HC"
-};
-// 2) Add your Firebase Authentication user's UID here. Never put a password here.
-const ADMIN_UIDS = ["TEEiPXwcLUSIMSIS20e46pFSWuO2"];
-const CATALOG_DOC = { collection: "omegaSite", document: "catalog" };
-let cloudDb = null, cloudAuth = null, cloudReady = false;
-
-const adminOpenBtn = document.getElementById('adminOpen');
-const adminModal = document.getElementById('adminModal');
-
-function isAdminButtonUnlocked(){
-  return sessionStorage.getItem(UNLOCK_STORAGE_KEY) === "1";
-}
-
-function showAdminButton(){
-  sessionStorage.setItem(UNLOCK_STORAGE_KEY, "1");
-  adminOpenBtn.classList.add('unlocked');
-}
-
-function syncAdminButtonVisibility(){
-  adminOpenBtn.classList.toggle('unlocked', isAdminButtonUnlocked());
-}
-
+const UNLOCK_STORAGE_KEY="omega_admin_btn_unlocked";
+const FIREBASE_CONFIG={apiKey:"AIzaSyDXb6rc8Z_vUmZQstXcJgJqFSn7QRfeQlI",authDomain:"productwebsite-656c1.firebaseapp.com",projectId:"productwebsite-656c1",storageBucket:"productwebsite-656c1.firebasestorage.app",messagingSenderId:"478312876901",appId:"1:478312876901:web:75d3f8ebaa4a0ebcaf2f8c",measurementId:"G-8354F466HC"};
+const ADMIN_UIDS=["TEEiPXwcLUSIMSIS20e46pFSWuO2"];
+const CATALOG_DOC={collection:"omegaSite",document:"catalog"};
+let cloudDb=null,cloudAuth=null,cloudReady=false;
+const adminOpenBtn=document.getElementById("adminOpen"),adminModal=document.getElementById("adminModal");
+function setAdminStatus(msg){const el=document.getElementById("adminStatus");if(el)el.textContent=msg}
+function showAdminButton(){sessionStorage.setItem(UNLOCK_STORAGE_KEY,"1");adminOpenBtn.classList.add("unlocked")}
+function syncAdminButtonVisibility(){adminOpenBtn.classList.toggle("unlocked",sessionStorage.getItem(UNLOCK_STORAGE_KEY)==="1")}
 function initCloud(){
-  try {
-    const configured = FIREBASE_CONFIG.apiKey !== "PASTE_API_KEY" && FIREBASE_CONFIG.projectId !== "YOUR_PROJECT_ID";
-    if(!configured || !window.firebase) { setAdminStatus('Firebase SDK/config unavailable. Check internet connection and Web App config.'); return false; }
-    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-    cloudAuth=firebase.auth(); cloudDb=firebase.firestore(); cloudReady=true;
-    cloudAuth.onAuthStateChanged(user=>{
-      const allowed=!!user && ADMIN_UIDS.includes(user.uid);
-      document.getElementById('adminLogin').style.display=allowed?'none':'block';
-      document.getElementById('adminEditor').style.display=allowed?'block':'none';
-      if(user && !allowed){ cloudAuth.signOut(); setAdminStatus('Account is not on the admin allowlist.'); }
-      if(allowed){ populateAdminProducts(); setAdminStatus('Admin authenticated.'); }
-    });
-    return true;
-  } catch(err){ console.error(err); return false; }
+ try{
+  if(!window.firebase){setAdminStatus("Firebase SDK unavailable. Check internet connection.");return false}
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  cloudAuth=firebase.auth();cloudDb=firebase.firestore();cloudReady=true;
+  cloudAuth.onAuthStateChanged(user=>{
+   const allowed=!!user&&ADMIN_UIDS.includes(user.uid);
+   document.getElementById("adminLogin").style.display=allowed?"none":"block";
+   document.getElementById("adminEditor").style.display=allowed?"block":"none";
+   if(user&&!allowed){cloudAuth.signOut();setAdminStatus("Account is not on the admin allowlist.")}
+   if(allowed){populateAdminProducts();setAdminStatus("Admin authenticated.")}
+  });
+  return true;
+ }catch(err){console.error(err);setAdminStatus("Firebase initialization failed: "+err.message);return false}
 }
-function setAdminStatus(msg){ const el=document.getElementById('adminStatus'); if(el) el.textContent=msg; }
-function getProductFeatures(name){ const d=productDetails[name]; return d?.groups?.flatMap(g=>g.items||[]) || []; }
-function setProductFeatures(name,items){
-  if(!productDetails[name]) productDetails[name]={price:'PRICE TO BE ANNOUNCED',intro:name+' product details.',groups:[]};
-  productDetails[name].groups=[{title:'FEATURE LIST',icon:'◈',items}];
-}
-async function loadCloudCatalog(){
-  if(!cloudReady) return;
-  try{
-    const snap=await cloudDb.collection(CATALOG_DOC.collection).doc(CATALOG_DOC.document).get();
-    if(snap.exists){ const data=snap.data(); if(Array.isArray(data.products)){
-      const specialNames=['Special Force Legend','Special Force Alpha'];
-      const localSpecials=products.filter(p=>specialNames.includes(p.name));
-      const merged=data.products.filter(p=>!specialNames.includes(p.name));
-      localSpecials.forEach(p=>{ merged.push(p); });
-      products=merged;
-      enforceSpecialProductOrder();
-    } if(data.productDetails && typeof data.productDetails==='object') productDetails={...productDetails,...data.productDetails}; render(''); }
-  }catch(err){ console.error(err); setAdminStatus('Cloud read failed: '+err.message); }
-}
-function populateAdminProducts(){
-  const sel=document.getElementById('editProduct'); if(!sel) return;
-  const current=sel.value; sel.innerHTML='';
-  products.forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name;sel.appendChild(o)});
-  if(products.some(p=>p.name===current)) sel.value=current;
-  loadAdminFields();
-}
-function loadAdminFields(){
-  const name=document.getElementById('editProduct').value; const d=productDetails[name];
-  document.getElementById('editPrice').value=d?.price || '';
-  document.getElementById('editFeatures').value=getProductFeatures(name).join('\n');
-}
-async function saveCloudCatalog(){
-  const user=cloudAuth?.currentUser;
-  if(!user || !ADMIN_UIDS.includes(user.uid)){setAdminStatus('Admin sign-in required.');return;}
-  const name=document.getElementById('editProduct').value;
-  const price=document.getElementById('editPrice').value.trim();
-  const items=document.getElementById('editFeatures').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  if(!name || !price){setAdminStatus('Please enter a product and price.');return;}
-  if(!productDetails[name]) productDetails[name]={intro:name+' product details.',groups:[]};
-  productDetails[name].price=price; setProductFeatures(name,items);
-  try{
-    await cloudDb.collection(CATALOG_DOC.collection).doc(CATALOG_DOC.document).set({products,productDetails,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid});
-    render(''); setAdminStatus('Saved to cloud. Visitors will see the updated catalog after refresh.');
-  }catch(err){console.error(err);setAdminStatus('Save failed: '+err.message);}
-}
-
-let products = [{"name": "Blood Strike", "desc": "Fast-paced tactical shooter", "image": "assets/product-01.png"}, {"name": "CSGO 2", "desc": "Competitive tactical FPS", "image": "assets/product-02.png"}, {"name": "CrossFire PH", "desc": "Philippine combat experience", "image": "assets/product-03.png"}, {"name": "Ninja Saga", "desc": "Anime-inspired ninja adventure", "image": "assets/product-04.png"}, {"name": "Special Force Rush", "desc": "Modern military FPS", "image": "assets/product-05.png"}, {"name": "Special Force Taiwan", "desc": "Taiwan edition tactical FPS", "image": "assets/product-06.png"}, {"name": "Ran Pinas", "desc": "Online MMORPG", "image": "assets/product-07.png"}, {"name": "Roblox", "desc": "Explore and play", "image": "assets/product-08.png"}, {"name": "Special Force Legend", "desc": "Special Force Legend premium product", "image": "assets/product-09.png"}, {"name": "Special Force Alpha", "desc": "Special Force Alpha premium product", "image": "assets/product-10.png"}];
-// Keep Legend at #9 and Alpha at #10, including after Firestore catalog loads.
-function enforceSpecialProductOrder(){
-  const legend=products.find(p=>p.name==='Special Force Legend');
-  const alpha=products.find(p=>p.name==='Special Force Alpha');
-  products=products.filter(p=>p.name!=='Special Force Legend' && p.name!=='Special Force Alpha');
-  if(legend) products.push(legend);
-  if(alpha) products.push(alpha);
-}
-enforceSpecialProductOrder();
-const grid=document.getElementById('grid');
-
-const panel=document.getElementById('selectedPanel');
-let selected=null;
-
-let productDetails = {
- "Blood Strike": {
-  price:"₱500",
-  intro:"Blood Strike product details. Browse the Visuals, Aim, and Skins feature categories.",
+const products=[
+ {name:"Blood Strike",desc:"Fast-paced tactical shooter",image:"assets/product-01.png"},
+ {name:"CSGO 2",desc:"Competitive tactical FPS",image:"assets/product-02.png"},
+ {name:"CrossFire PH",desc:"Philippine combat experience",image:"assets/product-03.png"},
+ {name:"Ninja Saga",desc:"Anime-inspired ninja adventure",image:"assets/product-04.png"},
+ {name:"Special Force Rush SSVIP",desc:"Special Force Rush SSVIP product",image:"assets/product-05.png"},
+ {name:"Special Force Taiwan",desc:"Taiwan edition tactical FPS",image:"assets/product-06.png"},
+ {name:"Ran Pinas",desc:"Online MMORPG",image:"assets/product-07.png"},
+ {name:"Roblox",desc:"Explore and play",image:"assets/product-08.png"},
+ {name:"Special Force Legend",desc:"Special Force Legend premium product",image:"assets/product-09.png"},
+ {name:"Special Force Alpha",desc:"Special Force Alpha premium product",image:"assets/product-10.png"},
+ {name:"Special Force Value Meal",desc:"NVIP · PVIP · SVIP membership packages",image:"assets/product-11.png"}
+];
+const productDetails={
+ "Blood Strike":{price:"₱500",intro:"Blood Strike product details.",groups:[{title:"VISUALS",icon:"◈",items:["ESP options","Visual customization"]},{title:"AIM",icon:"◎",items:["Aim settings"]},{title:"SKINS",icon:"✦",items:["Character and weapon skin information"]}]},
+ "CSGO 2":{price:"₱500",intro:"CSGO 2 product details.",groups:[{title:"FEATURE LIST",icon:"◈",items:["Product information","Customization options"]}]},
+ "CrossFire PH":{price:"₱350",intro:"CrossFire PH product details.",groups:[{title:"FEATURE",icon:"◈",items:["Product information"]}]},
+ "Ninja Saga":{price:"₱350",intro:"Ninja Saga product details.",groups:[{title:"FEATURE",icon:"◈",items:["Product information"]},{title:"DAMAGE",icon:"✦",items:["Value percent multi 25%","Value percent multi 50%","Value percent multi 75%","Value percent multi 100%"]}]},
+ "Special Force Rush SSVIP":{
+  price:"₱500",intro:"Special Force Rush SSVIP — product feature information, organized by category.",
   groups:[
-   {title:"VISUALS",icon:"◈",items:["Enable ESP","2D radar","Bounding box","Skeleton","Snapline","Line origin","Offscreen arrows","Player name","Weapon name","Distance","Health bar","Show teammates","Visibility check","Maximum distance","Corner boxes","Box outline","Box fill","Health gradient","Text shadow","Line thickness"]},
-   {title:"AIM",icon:"◎",items:["Enable aim","Aim mode","Field of view","Maximum distance","Aim points","Visible targets only","Allow teammates","Ignore knocked targets","Show FOV circle","FOV color","Movement prediction","No recoil"]},
-   {title:"SKINS",icon:"✦",items:["Current hero only","Auto apply saved skins","Reload catalog","Characters / Knives / Guns / Inventory skin changer","Gun & skin search/filter","Apply skin"]}
+   {title:"D3D",icon:"◈",items:["Chams (Front and Back Adjustable Colors)","Crosshair (Adjustable Colors and type)","Naked Hack (Visible Enemy Behind Walls)"]},
+   {title:"ESP",icon:"◎",items:["Adjustable Skeleton Type (Low and High)","Manual Update Database (Less Lag/CPU, Less Detection)","FPS counter","Name (Adjustable Colors)","Health Bar","Distance","Lines","Skeleton","Weapon Name (Adjustable Colors)","Grenade Name (Adjustable Colors)","Grenade Skeleton"]},
+   {title:"AIMBOT",icon:"◎",items:["Selection (Enemy Only / ALL)","AIM type (Head, Neck, Body)","AIM Key (Mouse, X button, CTRL, Shift)","AIM FOV (0–200 size)","AIM Smoothness (1 slow - 5 fastest)","Vis Check"]},
+   {title:"PLAYER",icon:"◇",items:["No Flash","No Smoke","No GrenadeShake","God Mode","Kjump","SpeedHack","SuperJump","Titan Mode","Teleport","Multi Exp Points"]},
+   {title:"WEAPON",icon:"✦",items:["Primary Damage (Normal + Add Damage)","Secondary Damage","Melee Damage","Norecoil (No Recoil / Adjustable)","Weapon Type (Grenade, Flash, Smoke, Robot)","Fast Switch","Rapid Fire","Unli Ammo","Long Knife","No Scope","Scope Zoom","Scope Crosshair Type"]},
+   {title:"STATS BOOSTER",icon:"✧",items:["Win / Lose","Kill / Death","Mission","Head Shot / Assist","Accuracy","Survival Points / Rate","Score Points (conversion into EXP)","SP Booster"]},
+   {title:"GAMEHACK",icon:"⚙",items:["Battle Mode / Auto Win","Fast Respawn / Safe Exit","Fake Lobby Chat / Fake Ingame Name (w/ Anti Kick)","Fake Killer / Fake Ingame Chat Name","Force Host / Ping Spoofer / Anti Kick","Killrate / Emblem Unlock (Visual)","255 Kills","Code Name Change Permanent","Anti Disconnect"]},
+   {title:"OPK",icon:"➤",items:["Manual Update List Name (Avoid Detection)","Mode (Follow / Stay)","Type (ALL / Enemy / Single Target)"]},
+   {title:"KILLHACK",icon:"✦",items:["Select Killer / Select Victim","Auto Head","Kill Type Weapon"]},
+   {title:"SETTINGS",icon:"⚙",items:["Stream Proof (OBS Software)","Disable Screen Capture (Anti Screenshot/Record)"]}
   ]
  },
- "CSGO 2": {
-  price:"₱500",
-  intro:"CSGO 2 product details. Browse the available feature list.",
+ "Special Force Taiwan":{price:"₱500",intro:"Special Force Taiwan product details.",groups:[{title:"FEATURE LIST",icon:"◈",items:["Product information","Customization options"]}]},
+ "Ran Pinas":{price:"₱500",intro:"Ran Pinas product details.",groups:[{title:"MAIN",icon:"◈",items:["Product information"]},{title:"PLAYER ESP",icon:"◎",items:["Player information"]},{title:"AUTOPILOT",icon:"➤",items:["Navigation information"]}]},
+ "Roblox":{price:"₱500",intro:"Roblox product details.",groups:[{title:"FEATURE LIST",icon:"◈",items:["Product information","Settings"]}]},
+ "Special Force Legend":{price:"PRICE TO BE ANNOUNCED",intro:"Special Force Legend product information.",groups:[{title:"VISUALS",icon:"◈",items:["Cham Anycolor","Naked Wallhack","ESP Box","ESP Name","ESP Radar","ESP Line","Crosshair","No Flash"]},{title:"SETTINGS",icon:"⚙",items:["No Recoil Setter","Damage Hack Setter","SP Booster","XP Booster","Win / Lose Setter","Super Jump","Imba Jump","Speed Hack"]},{title:"AIM",icon:"◎",items:["Aimbot"]}]},
+ "Special Force Alpha":{price:"PRICE TO BE ANNOUNCED",intro:"Special Force Alpha product information.",groups:[]},
+ "Special Force Value Meal":{
+  price:"₱250 – ₱400",intro:"SPECIAL FORCE VALUE MEAL — choose from NVIP, PVIP and SVIP packages. Each package has its own listed price and feature information.",
   groups:[
-   {title:"FEATURE LIST",icon:"◈",items:["ESP","Skin Changer","Aimbot","Wallhack","Rapidfire","Speedhack","Unlimited Ammo"]}
+   {title:"NVIP — ₱250",icon:"◆",items:["D3D: Chams (Front and Back Adjustable Colors)","D3D: Crosshair (Adjustable Colors and type)","D3D: Naked Hack (Visible Enemy Behind Walls)","ESP: Adjustable Skeleton Type (Low and High)","ESP: Skeleton","PLAYER: Kjump","PLAYER: SpeedHack","PLAYER: Multi Exp Points","WEAPON: Norecoil (No Recoil / Adjustable)","WEAPON: Fast Switch","SETTINGS: Stream Proof (OBS Software)"]},
+   {title:"PVIP — ₱300",icon:"◆",items:["D3D: Chams (Front and Back Adjustable Colors)","D3D: Crosshair (Adjustable Colors and type)","D3D: Naked Hack (Visible Enemy Behind Walls)","ESP: Adjustable Skeleton Type (Low and High)","ESP: Manual Update Database","ESP: FPS counter","ESP: Name (Adjustable Colors)","ESP: Health Bar","ESP: Distance","ESP: Lines","ESP: Skeleton","AIMBOT: Selection (Enemy Only / ALL)","AIMBOT: AIM type (Head, Neck, Body)","AIMBOT: AIM Key (Mouse, X button, CTRL, Shift)","AIMBOT: AIM FOV (0–200 size)","AIMBOT: AIM Smoothness (1 slow - 5 fastest)","PLAYER: No Flash","PLAYER: No Smoke","PLAYER: No GrenadeShake","PLAYER: Kjump","PLAYER: SpeedHack","PLAYER: SuperJump","PLAYER: Multipoint Boost","WEAPON: Primary Damage (Normal + Add Damage)","WEAPON: Secondary Damage","WEAPON: Melee Damage","WEAPON: Norecoil (No Recoil / Adjustable)","WEAPON: Weapon Type (Grenade, Flash, Smoke, Robot)","WEAPON: Fast Switch","WEAPON: Rapid Fire","WEAPON: Unli Ammo","WEAPON: Long Knife","WEAPON: No Scope","WEAPON: Scope Zoom","WEAPON: Scope Crosshair Type","SETTINGS: Stream Proof (OBS Software)","SETTINGS: Disable Screen Capture (Anti Screenshot/Record)"]},
+   {title:"SVIP — ₱400",icon:"◆",items:["D3D: Chams (Front and Back Adjustable Colors)","D3D: Crosshair (Adjustable Colors and type)","D3D: Naked Hack (Visible Enemy Behind Walls)","ESP: Adjustable Skeleton Type (Low and High)","ESP: Manual Update Database","ESP: FPS counter","ESP: Name (Adjustable Colors)","ESP: Health Bar","ESP: Distance","ESP: Lines","ESP: Skeleton","ESP: Weapon Name (Adjustable Colors)","ESP: Grenade Name (Adjustable Colors)","ESP: Grenade Skeleton","AIMBOT: Selection (Enemy Only / ALL)","AIMBOT: AIM type (Head, Neck, Body)","AIMBOT: AIM Key (Mouse, X button, CTRL, Shift)","AIMBOT: AIM FOV (0–200 size)","AIMBOT: AIM Smoothness (1 slow - 5 fastest)","PLAYER: No Flash","PLAYER: No Smoke","PLAYER: No GrenadeShake","PLAYER: God Mode","PLAYER: Kjump","PLAYER: SpeedHack","PLAYER: SuperJump","PLAYER: Titan Mode","PLAYER: Teleport","PLAYER: Multi Exp Points","WEAPON: Primary Damage (Normal + Add Damage)","WEAPON: Secondary Damage","WEAPON: Melee Damage","WEAPON: Norecoil (No Recoil / Adjustable)","WEAPON: Weapon Type (Grenade, Flash, Smoke, Robot)","WEAPON: Fast Switch","WEAPON: Rapid Fire","WEAPON: Unli Ammo","WEAPON: Long Knife","WEAPON: No Scope","WEAPON: Scope Zoom","WEAPON: Scope Crosshair Type","STATS BOOSTER: Win / Lose","STATS BOOSTER: Kill / Death","STATS BOOSTER: Mission","STATS BOOSTER: Head Shot / Assist","STATS BOOSTER: Accuracy","STATS BOOSTER: Survival Points / Rate","STATS BOOSTER: Score Points (conversion into EXP)","STATS BOOSTER: SP Booster","GAMEHACK: Battle Mode / Auto Win","GAMEHACK: Fast Respawn / Safe Exit","GAMEHACK: Fake Lobby Chat / Fake Ingame Name (w/ Anti Kick)","GAMEHACK: Fake Killer / Fake Ingame Chat Name","GAMEHACK: Force Host / Ping Spoofer / Anti Kick","GAMEHACK: Killrate / Emblem Unlock (Visual)","GAMEHACK: 255 Kills","GAMEHACK: Code Name Change Permanent","GAMEHACK: Anti Disconnect","OPK: Manual Update List Name","OPK: Mode (Follow / Stay)","OPK: Type (ALL / Enemy / Single Target)","KILLHACK: Select Killer / Select Victim","KILLHACK: Auto Head","KILLHACK: Kill Type Weapon","SETTINGS: Stream Proof (OBS Software)","SETTINGS: Disable Screen Capture (Anti Screenshot/Record)"]}
   ]
- },
- "CrossFire PH": {
-  price:"₱350",
-  intro:"CrossFire PH product details.",
-  groups:[
-   {title:"FEATURE",icon:"◈",items:["Wallhack"]}
-  ]
- },
- "Ran Pinas": {
-  price:"₱500",
-  intro:"Ran Pinas product details. Browse the Main, Player ESP, Autopilot, and additional sidebar categories.",
-  groups:[
-   {title:"MAIN · CORE CONTROLS",icon:"◈",items:["Zoom","Body Slide","Wall Name","Force PK","Splash Damage","Passive","Remove Fog","Attack Speed","Range / Arm","Long Range","Damage Area","Fast Scroll","Chat Block","Disable Macro","Super Q","Pet Speed"]},
-   {title:"PLAYER ESP · PLAYER VISUALS",icon:"◎",items:["Distance","Mini Map","SafeTime (fadetime)","Filter ESP Only","Ignore Guild","Ignore Dead","Name Filter (PC_NAME)"]},
-   {title:"AUTOPILOT · NAVIGATION",icon:"➤",items:["Autopilot","Auto Attack","Monitoring","Auto Potion","Auto Loot","Range","Ignore Filter","Pick every","Roam / Anchor","Auto Follow"]},
-   {title:"OTHER TABS",icon:"⚙",items:["SETTINGS (Profile & keys)","WORLD ESP (World visuals)"]}
-  ]
- },
- "Roblox": {
-  price:"₱500",
-  intro:"Roblox product details. Browse the Aimbot, ESP, Rage, and additional settings categories.",
-  groups:[
-   {title:"AIMBOT",icon:"◎",items:["Enabled","Team check","Visible only","Sticky aim","Prediction","Silent Aim","Targeting"]},
-   {title:"ESP · OVERLAY",icon:"◈",items:["Enabled","Box","Name","Health","Distance","Team check"]},
-   {title:"ESP · VISUALS",icon:"✦",items:["Skeleton","Snaplines"]},
-   {title:"RAGE · JUMP",icon:"↟",items:["Enabled","Power","Inf Jump"]},
-   {title:"RAGE · NOCLIP",icon:"◇",items:["Enabled"]},
-   {title:"OTHER TABS",icon:"⚙",items:["Configs","Settings"]}
-  ]
- },
- "Special Force Rush": {
-  price:"₱500",
-  intro:"Special Force Rush product details. Browse the available feature categories.",
-  groups:[
-   {title:"FEATURE LIST",icon:"◈",items:["Direct3D","ESP","Player","Weapon","Teleport","Copy Weapon","Crash Player","Crash Mode","Crash Target","Crash Key","Crash Now","Type IG","Aimbot","Boost","Misc","Player DC protection","AntiDisconnection V5","Auto Clicker","Options"]}
-  ]
- },
- "Ninja Saga": {
-  price:"₱350",
-  intro:"Ninja Saga product details. Browse the Feature and Damage categories.",
-  groups:[
-   {title:"FEATURE",icon:"◈",items:["God mode (HP Lock)","Infinite CP","1-Hit (enemy HP held at 0)","No 20s turn timer"]},
-   {title:"DAMAGE (SWF · LIVE)",icon:"✦",items:["Value percent multi 25%","Value percent multi 50%","Value percent multi 75%","Value percent multi 100%"]}
-  ]
- },
- "Special Force Taiwan": {
-  price:"₱500",
-  intro:"Special Force Taiwan product details. Browse the available feature list.",
-  groups:[
-   {title:"FEATURE LIST",icon:"◈",items:["Direct3D","ESP","Player","Weapon","Teleport","Copy Weapon","Crash Player","Crash Mode","Crash Target","Crash Key","Crash Now","Type IG","Aimbot","Boost","Misc","Player DC protection","AntiDisconnection V5","Auto Clicker","Options"]}
-  ]
- },
- "Special Force Legend": {
-  price:"PRICE TO BE ANNOUNCED",
-  intro:"Special Force Legend product information and advertised feature list.",
-  groups:[
-   {title:"VISUALS",icon:"◈",items:["Cham Anycolor","Naked Wallhack","ESP Box","ESP Name","ESP Radar","ESP Line","Crosshair","No Flash"]},
-   {title:"SETTINGS",icon:"⚙",items:["No Recoil Setter","Damage Hack Setter","SP Booster","XP Booster","Win / Lose Setter","Super Jump","Imba Jump","Speed Hack"]},
-   {title:"AIM",icon:"◎",items:["Aimbot"]}
-  ]
- },
- "Special Force Alpha": {
-  price:"PRICE TO BE ANNOUNCED",
-  intro:"Special Force Alpha product information. Feature list will be announced soon.",
-  groups:[]
  }
 };
-function openProductDetails(index){
- const p=products[index];
- const detail=productDetails[p.name];
- const panel=document.getElementById('detailPanel');
- document.getElementById('detailTitle').textContent=p.name.toUpperCase();
- const detailImage=document.getElementById('detailImage');
- detailImage.src=p.image;
- detailImage.alt=p.name+' artwork';
- detailImage.onerror=()=>{detailImage.style.visibility='hidden';};
- detailImage.onload=()=>{detailImage.style.visibility='visible';};
- document.getElementById('detailPrice').textContent=detail?detail.price:'PRICE TO BE ANNOUNCED';
- document.getElementById('detailIntro').textContent=detail?detail.intro:'Product details and feature list will be added soon.';
- const featureGrid=document.getElementById('featureGrid');
- featureGrid.innerHTML='';
- if(detail){
-  detail.groups.forEach(group=>{
-   const section=document.createElement('section');section.className='feature-group';
-   const heading=document.createElement('h3');heading.textContent=group.icon+'  '+group.title;section.appendChild(heading);
-   const list=document.createElement('div');list.className='feature-list';
-   group.items.forEach(item=>{const row=document.createElement('div');row.className='feature';row.textContent=item;list.appendChild(row)});
-   section.appendChild(list);featureGrid.appendChild(section);
-  });
- } else {
-  const section=document.createElement('section');section.className='feature-group';section.style.gridColumn='1/-1';
-  section.textContent='Feature list coming soon.';featureGrid.appendChild(section);
- }
- panel.classList.add('show');
- panel.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-function render(query=''){
- const q=query.trim().toLowerCase();
- const filtered=products.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q));
- document.getElementById('count').textContent=String(filtered.length).padStart(2,'0')+' PRODUCTS';
- grid.innerHTML='';
- filtered.forEach((p)=>{
-  const originalIndex=products.indexOf(p);
-  const card=document.createElement('article');
-  card.className='card'+(selected===originalIndex?' selected':'');
-  card.innerHTML=`<div class="thumb"><img src="${p.image}" alt="${p.name} artwork" loading="lazy"></div><div class="card-body"><div class="card-top"><h3>${p.name}</h3><span class="index">Ω / ${(originalIndex+1).toString().padStart(2,'0')}</span></div><div class="desc">${p.desc}</div><button class="choose" type="button">${selected===originalIndex?'SELECTED ✓':'VIEW PRODUCT'}</button></div>`;
-  card.addEventListener('click',()=>{selectProduct(originalIndex);openProductDetails(originalIndex);});
-  grid.appendChild(card);
+let selected=null;
+const grid=document.getElementById("grid"),selectedPanel=document.getElementById("selectedPanel");
+function safeText(value){return String(value??"")}
+function render(){
+ document.getElementById("count").textContent=String(products.length).padStart(2,"0")+" PRODUCTS";
+ grid.innerHTML="";
+ products.forEach((p,index)=>{
+  const card=document.createElement("article");card.className="card"+(selected===index?" selected":"");
+  const thumb=document.createElement("div");thumb.className="thumb";
+  const img=document.createElement("img");img.src=p.image;img.alt=p.name+" artwork";img.loading="lazy";thumb.appendChild(img);
+  const body=document.createElement("div");body.className="card-body";
+  const top=document.createElement("div");top.className="card-top";
+  const h=document.createElement("h3");h.textContent=p.name;const num=document.createElement("span");num.className="index";num.textContent="Ω / "+String(index+1).padStart(2,"0");
+  top.append(h,num);const desc=document.createElement("div");desc.className="desc";desc.textContent=p.desc;
+  const btn=document.createElement("button");btn.className="choose";btn.type="button";btn.textContent="VIEW PRODUCT";
+  body.append(top,desc,btn);card.append(thumb,body);card.addEventListener("click",()=>{selectProduct(index);openProductDetails(index)});grid.appendChild(card);
  });
- if(!filtered.length) grid.innerHTML='<p style="color:#91a9c0;grid-column:1/-1;text-align:center;padding:35px">No matching product found.</p>';
 }
 function selectProduct(index){
- selected=index;const p=products[index];
- document.getElementById('selectedImage').src=p.image;
- document.getElementById('selectedImage').alt=p.name;
- document.getElementById('selectedName').textContent=p.name;
- document.getElementById('selectedDesc').textContent=p.desc;
- panel.classList.add('show');render('');
- if(window.innerWidth<700) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+ selected=index;const p=products[index];document.getElementById("selectedImage").src=p.image;document.getElementById("selectedImage").alt=p.name;
+ document.getElementById("selectedName").textContent=p.name;document.getElementById("selectedDesc").textContent=p.desc;selectedPanel.classList.add("show");render();
 }
-document.getElementById('closeDetail').addEventListener('click',()=>{document.getElementById('detailPanel').classList.remove('show');grid.scrollIntoView({behavior:'smooth',block:'start'});});
-
-var cb=document.getElementById('confirmBtn');
-if(cb){cb.addEventListener('click',()=>{
- if(selected===null)return;
- const p=products[selected];
- cb.textContent=p.name.toUpperCase()+' ✓';
-});}
+function openProductDetails(index, groupIndex=null){
+ const p=products[index],detail=productDetails[p.name]||{price:"PRICE TO BE ANNOUNCED",intro:"Product details will be added soon.",groups:[]};
+ const shownGroups=groupIndex===null?(detail.groups||[]):[(detail.groups||[])[groupIndex]].filter(Boolean);
+ const chosenGroup=groupIndex===null?null:shownGroups[0];
+ document.getElementById("detailTitle").textContent=chosenGroup?(p.name.toUpperCase()+" — "+chosenGroup.title.split(" — ")[0]):p.name.toUpperCase();document.getElementById("detailPrice").textContent=chosenGroup?chosenGroup.title.split(" — ").slice(1).join(" — "):detail.price||"PRICE TO BE ANNOUNCED";
+ const image=document.getElementById("detailImage");image.src=p.image;image.alt=p.name+" artwork";image.style.visibility="visible";image.onerror=()=>image.style.visibility="hidden";
+ document.getElementById("detailIntro").textContent=detail.intro||p.desc;
+ const featureGrid=document.getElementById("featureGrid");featureGrid.innerHTML="";
+ if(!detail.groups?.length){const empty=document.createElement("section");empty.className="feature-group";empty.textContent="Feature list coming soon.";featureGrid.appendChild(empty)}
+ shownGroups.forEach(group=>{
+  const section=document.createElement("section");section.className="feature-group";
+  const heading=document.createElement("h3");heading.textContent=(group.icon||"◈")+"  "+group.title;section.appendChild(heading);
+  const list=document.createElement("div");list.className="feature-list";
+  (group.items||[]).forEach(item=>{const row=document.createElement("div");row.className="feature";row.textContent=item;list.appendChild(row)});
+  section.appendChild(list);featureGrid.appendChild(section);
+ });
+ document.getElementById("detailPanel").classList.add("show");
+}
+document.getElementById("closeDetail").addEventListener("click",()=>{document.getElementById("detailPanel").classList.remove("show");grid.scrollIntoView({behavior:"smooth",block:"start"})});
+document.getElementById("detailPanel").addEventListener("click",e=>{if(e.target.id==="detailPanel")e.currentTarget.classList.remove("show")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("detailPanel").classList.remove("show");adminModal.classList.remove("show")}});
+function getProductFeatures(name){return productDetails[name]?.groups?.flatMap(g=>g.items||[])||[]}
+function setProductFeatures(name,items){if(!productDetails[name])productDetails[name]={price:"PRICE TO BE ANNOUNCED",intro:name+" product details.",groups:[]};productDetails[name].groups=[{title:"FEATURE LIST",icon:"◈",items}]}
+function populateAdminProducts(){
+ const sel=document.getElementById("editProduct"),current=sel.value;sel.innerHTML="";
+ products.forEach(p=>{const option=document.createElement("option");option.value=p.name;option.textContent=p.name;sel.appendChild(option)});
+ if(products.some(p=>p.name===current))sel.value=current;loadAdminFields();
+}
+function loadAdminFields(){
+ const name=document.getElementById("editProduct").value,d=productDetails[name];
+ document.getElementById("editPrice").value=d?.price||"";document.getElementById("editFeatures").value=getProductFeatures(name).join("\n");
+}
+async function loadCloudCatalog(){
+ if(!cloudReady)return;
+ try{
+  const snap=await cloudDb.collection(CATALOG_DOC.collection).doc(CATALOG_DOC.document).get();
+  if(!snap.exists)return;
+  const data=snap.data();
+  if(Array.isArray(data.products)){
+   const names=products.map(p=>p.name);
+   const incoming=data.products.filter(p=>p&&p.name&&names.includes(p.name));
+   incoming.forEach(remote=>{const local=products.find(p=>p.name===remote.name);if(local){local.desc=remote.desc||local.desc;local.image=remote.image||local.image}});
+  }
+  if(data.productDetails&&typeof data.productDetails==="object")productDetails={...productDetails,...data.productDetails};
+  render();
+ }catch(err){console.error(err);setAdminStatus("Cloud read failed: "+err.message)}
+}
+async function saveCloudCatalog(){
+ const user=cloudAuth?.currentUser;if(!user||!ADMIN_UIDS.includes(user.uid)){setAdminStatus("Admin sign-in required.");return}
+ const name=document.getElementById("editProduct").value,price=document.getElementById("editPrice").value.trim();
+ const items=document.getElementById("editFeatures").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!name||!price){setAdminStatus("Please enter a product and price.");return}
+ if(!productDetails[name])productDetails[name]={intro:name+" product details.",groups:[]};
+ productDetails[name].price=price;setProductFeatures(name,items);
+ try{
+  await cloudDb.collection(CATALOG_DOC.collection).doc(CATALOG_DOC.document).set({products,productDetails,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:user.uid});
+  render();setAdminStatus("Saved to cloud. Visitors will see updates after refresh.");
+ }catch(err){console.error(err);setAdminStatus("Save failed: "+err.message)}
+}
 render();
-
 syncAdminButtonVisibility();
-
-document.addEventListener('keydown', (e)=>{
-  if(e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey && e.key.toLowerCase()==='o'){
-    e.preventDefault();
-    showAdminButton();
-    if(!cloudReady) initCloud();
-  }
+document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.altKey&&!e.shiftKey&&!e.metaKey&&e.key.toLowerCase()==="o"){e.preventDefault();showAdminButton();if(!cloudReady)initCloud()}});
+adminOpenBtn.addEventListener("click",()=>{
+ adminModal.classList.add("show");
+ if(!cloudReady){document.getElementById("adminLogin").style.display="none";document.getElementById("adminEditor").style.display="none";setAdminStatus("Firebase is not ready. Check config and connection.");}
+ else if(cloudAuth.currentUser&&ADMIN_UIDS.includes(cloudAuth.currentUser.uid))populateAdminProducts();
 });
-
-adminOpenBtn.addEventListener('click',()=>{
-  adminModal.classList.add('show');
-  if(!cloudReady){
-    document.getElementById('adminLogin').style.display='none';
-    document.getElementById('adminEditor').style.display='none';
-    setAdminStatus('Firebase config is not set. Add your Firebase web config and admin UID in this file first.');
-  } else if(cloudAuth.currentUser && ADMIN_UIDS.includes(cloudAuth.currentUser.uid)){
-    populateAdminProducts();
-  }
-});
-document.getElementById('adminClose').addEventListener('click',()=>adminModal.classList.remove('show'));
-document.getElementById('adminLoginBtn').addEventListener('click',async()=>{try{await cloudAuth.signInWithEmailAndPassword(document.getElementById('adminEmail').value.trim(),document.getElementById('adminPassword').value);setAdminStatus('Signing in...');}catch(e){setAdminStatus('Sign-in failed: '+e.message);}});
-document.getElementById('adminLogoutBtn').addEventListener('click',()=>cloudAuth.signOut());
-document.getElementById('adminSaveBtn').addEventListener('click',saveCloudCatalog);
-document.getElementById('editProduct').addEventListener('change',loadAdminFields);
-initCloud();
-loadCloudCatalog();
-document.getElementById('adminModal').addEventListener('click',e=>{if(e.target===adminModal)adminModal.classList.remove('show');});
-document.getElementById('detailPanel').addEventListener('click', function(e) {
-  if (e.target === this) {
-    this.classList.remove('show');
-  }
-});
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    document.getElementById('detailPanel').classList.remove('show');
-  }
-});
+document.getElementById("adminClose").addEventListener("click",()=>adminModal.classList.remove("show"));
+document.getElementById("adminLoginBtn").addEventListener("click",async()=>{try{await cloudAuth.signInWithEmailAndPassword(document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);setAdminStatus("Signing in...")}catch(e){setAdminStatus("Sign-in failed: "+e.message)}});
+document.getElementById("adminLogoutBtn").addEventListener("click",()=>cloudAuth.signOut());
+document.getElementById("adminSaveBtn").addEventListener("click",saveCloudCatalog);
+document.getElementById("editProduct").addEventListener("change",loadAdminFields);
+adminModal.addEventListener("click",e=>{if(e.target===adminModal)adminModal.classList.remove("show")});
+initCloud();loadCloudCatalog();
 </script>
 </body>
 </html>
+```[cite: 10]
